@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AH Course — كورس الذكاء الاصطناعي والمونتاج والتصميم</title>
+  <meta name="theme-color" content="#030203" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AH Course" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <script src="/config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-obsidian: #030203;
+      --bg-card: #090607;
+      --crimson-main: #ef4444;
+      --crimson-soft: #f87171;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      font-size: 14px;
+      background: #030203;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #030203;
+      color: #f5f5f5;
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-en { font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', sans-serif; letter-spacing: 0.03em; }
+
+    /* Deep dark architectural micro-grid */
+    .bg-grid-fade {
+      background-image:
+        linear-gradient(rgba(239, 68, 68, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.035) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    }
+
+    /* Ultra-dark obsidian card with subtle crimson bottom aura */
+    .aura-card {
+      position: relative;
+      background: linear-gradient(170deg, rgba(14, 10, 11, 0.94) 0%, rgba(7, 5, 6, 0.97) 78%, rgba(239, 68, 68, 0.10) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow:
+        0 18px 44px -22px rgba(0, 0, 0, 0.95),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        inset 0 -16px 28px -18px rgba(239, 68, 68, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .aura-card:hover {
+      border-color: rgba(239, 68, 68, 0.30);
+    }
+
+    .tactile {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .tactile:active { transform: scale(0.965); }
+
+    /* Liquid Glass Floating Dock */
+    .liquid-dock {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 8, 10, 0.86) 55%, rgba(6, 4, 5, 0.92) 100%);
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 255, 255, 0.20),
+        inset 0 -1px 1px rgba(239, 68, 68, 0.18);
+    }
+
+    /* Crisp White Pill CTA */
+    .pill-cta {
+      background: linear-gradient(180deg, #ffffff 0%, #f3e8e8 100%);
+      color: #0b0405;
+      box-shadow: 0 10px 28px -6px rgba(239, 68, 68, 0.38), inset 0 1px 0 #ffffff;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.3s ease;
+    }
+    .pill-cta:active { transform: scale(0.96); }
+    .pill-cta.confirmed {
+      background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+      color: #ffffff;
+      box-shadow: 0 0 34px rgba(239, 68, 68, 0.65);
+    }
+
+    .horizon-orb {
+      background: radial-gradient(circle at 50% 80%, rgba(239, 68, 68, 0.26) 0%, rgba(153, 27, 27, 0.10) 38%, transparent 74%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    .halo-ring { position: relative; }
+    .halo-ring::before {
+      content: '';
+      position: absolute;
+      inset: auto 10% -30px 10%;
+      height: 120px;
+      border-radius: 9999px;
+      border: 4px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 0 38px 8px rgba(239, 68, 68, 0.32);
+      filter: blur(6px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .portrait-cutout-fade {
+      -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+      filter: drop-shadow(0 0 24px rgba(239, 68, 68, 0.22));
+    }
+
+    .hero-title-highlight {
+      background: linear-gradient(180deg, #ffffff 18%, #fecaca 68%, #f87171 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(239, 68, 68, 0.35));
+    }
+
+    /* Tactile 6-box code input */
+    .code-box {
+      background: rgba(8, 5, 6, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .code-box:focus {
+      outline: none;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22), 0 0 18px rgba(239, 68, 68, 0.22);
+      transform: translateY(-1px);
+    }
+    .code-box.filled {
+      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(239, 68, 68, 0.10);
+    }
+
+    @keyframes floatWatermark {
+      0%   { top: 14%; right: 8%; opacity: 0.32; }
+      25%  { top: 68%; right: 14%; opacity: 0.24; }
+      50%  { top: 52%; right: 62%; opacity: 0.36; }
+      75%  { top: 18%; right: 56%; opacity: 0.26; }
+      100% { top: 14%; right: 8%; opacity: 0.32; }
+    }
+    .watermark-float {
+      animation: floatWatermark 18s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Dedicated Top-Level True Landscape Fullscreen Overlay (zero clipping / zero square bug) */
+    #fullscreenOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 90;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #fullscreenOverlay .fs-stage {
+      position: relative;
+      flex-shrink: 0;
+      width: 100vw;
+      height: 100dvh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @media (orientation: portrait) {
+      #fullscreenOverlay .fs-stage {
+        width: 100dvh;
+        height: 100vw;
+        transform: rotate(90deg);
+        transform-origin: center center;
+      }
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .pulse-soft { animation: pulseSoft 2.8s ease-in-out infinite; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #030203; }
+    ::-webkit-scrollbar-thumb { background: rgba(239, 68, 68, 0.28); border-radius: 999px; }
+  </style>
+</head>
+<body class="selection:bg-red-500/30 selection:text-white">
+  <!-- Ambient Ultra-Dark Background -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute inset-0 bg-grid-fade opacity-75"></div>
+    <div class="absolute -top-40 right-1/4 w-[420px] h-[420px] rounded-full bg-red-600/8 blur-[130px]"></div>
+    <div class="absolute bottom-0 left-1/4 w-[380px] h-[380px] rounded-full bg-red-500/6 blur-[140px]"></div>
+  </div>
+
+  <!-- Toast Host -->
+  <div id="toastHost" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none flex flex-col gap-2 w-[92%] max-w-sm"></div>
+
+  <!-- Install PWA Smart Banner (shows automatically when installable or on iOS browser) -->
+  <div id="installBar" class="hidden relative z-30 max-w-md mx-auto px-4 pt-3">
+    <div class="aura-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 border-red-500/30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="/icons/icon-192.png" alt="AH" class="w-8 h-8 rounded-xl border border-white/10 shrink-0" />
+        <div class="min-w-0">
+          <div class="text-xs font-bold text-white truncate">ثبّت تطبيق AH على جهازك</div>
+          <div id="installSubtext" class="text-[10px] text-neutral-400 truncate">وصول سريع بملء الشاشة بدون متصفح</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="installNowBtn" type="button" class="tactile px-3 py-1.5 rounded-full bg-red-500 text-white text-[11px] font-bold">تثبيت</button>
+        <button id="dismissInstallBtn" type="button" class="tactile p-1 text-neutral-400 hover:text-white" aria-label="إغلاق">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Container (expands cleanly in landscape when watching video) -->
+  <section id="liveAppView" class="relative z-10 max-w-md mx-auto min-h-screen px-4 pt-4 pb-28 animate-in">
+    <div id="screenRoot"></div>
+
+    <!-- Floating Liquid Glass Bottom Dock (Admin tab ONLY visible for Admin!) -->
+    <nav id="bottomDock" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[400px]">
+      <div class="liquid-dock rounded-full px-2.5 py-2 flex items-center justify-around">
+        <button type="button" data-nav="home" class="dock-btn tactile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-neutral-400">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span class="text-[10px] font-semibold">الرئيسية</span>
+        </button>
+        <button type="button" data-nav="notifications" class="dock-btn tactile relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-neutral-400">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="dockNotifDot" class="hidden absolute top-1 right-3.5 w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+          <span class="text-[10px] font-semibold">الإشعارات</span>
+        </button>
+        <button type="button" data-nav="profile" class="dock-btn tactile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-neutral-400">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span class="text-[10px] font-semibold">حسابي</span>
+        </button>
+        <button id="dockAdminBtn" type="button" data-nav="admin" class="hidden dock-btn tactile flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full text-neutral-400">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span class="text-[10px] font-semibold">الإدارة</span>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- iOS Install Guide Modal -->
+  <div id="iosInstallModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="aura-card rounded-3xl p-5 max-w-xs w-full text-center space-y-3 animate-in">
+      <img src="/icons/icon-192.png" alt="AH" class="w-12 h-12 mx-auto rounded-2xl border border-white/10" />
+      <h3 class="text-sm font-bold text-white">تثبيت التطبيق على الآيفون</h3>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        1. اضغط زر <strong>المشاركة</strong> أسفل متصفح Safari.<br />
+        2. اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ثم اضغط <strong>إضافة</strong>.
+      </p>
+      <button id="closeIosModalBtn" type="button" class="pill-cta w-full py-2.5 rounded-full font-bold text-xs">فهمت</button>
+    </div>
+  </div>
+
+  <!-- Dedicated Top-Level Fullscreen Player Overlay -->
+  <div id="fullscreenOverlay" class="hidden"></div>
+
+  <!-- Celebration Modal ("عاشت إيدك") -->
+  <div id="celebrationModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="aura-card rounded-3xl p-6 max-w-xs w-full text-center animate-in">
+      <div class="w-14 h-14 mx-auto rounded-full bg-red-500/20 border border-red-400/50 flex items-center justify-center mb-3 shadow-[0_0_30px_rgba(239,68,68,0.45)]">
+        <i data-lucide="check" class="w-7 h-7 text-red-300"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white">عاشت إيدك!</h3>
+      <p class="text-xs text-neutral-300 mt-1.5 leading-relaxed">وصلت مشاركتك بشكل خاص للإدارة، وراح يوصلك إشعار فور تقييمها وإضافة النقاط لرصيدك.</p>
+      <button id="closeCelebrationBtn" type="button" class="pill-cta mt-4 w-full py-2.5 rounded-full font-bold text-xs">تمام</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ah_course_prod_v2';
+      const CFG = window.AH_CONFIG || {};
+      const ADMIN_NAME = CFG.ADMIN_NAME || 'علي حيدر';
+      const ADMIN_CODE = String(CFG.ADMIN_CODE || '200822');
+      const WHATSAPP_SUB_URL = CFG.WHATSAPP_SUB_URL || 'https://wa.me/ali.haiddr?s=t';
+      const BUNNY_LIB = (CFG.BUNNY_LIBRARY_ID || '').trim();
+      const LOGO_SRC = '/assets/logo.png';
+      const PORTRAIT_SRC = '/assets/portrait.png';
+
+      function getDeviceId() {
+        try {
+          let id = localStorage.getItem('ah_device_id_v2');
+          if (!id) {
+            id = 'DEV-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+            localStorage.setItem('ah_device_id_v2', id);
+          }
+          return id;
+        } catch (e) { return 'DEV-LOCAL1'; }
+      }
+      const CURRENT_DEVICE_ID = getDeviceId();
+
+      const DEFAULT_STATE = {
+        screen: 'landing',
+        selectedTrackId: 'prompt',
+        selectedLessonId: 'p1',
+        adminTab: 'lessons',
+        currentUser: null,
+        samplePreviews: [
+          { id: 'sp1', title: 'نموذج من شرح هندسة البرومت', duration: '01:45', tag: 'Prompt', videoUrl: '' },
+          { id: 'sp2', title: 'نموذج من شرح المونتاج والتصميم', duration: '02:10', tag: 'Montage', videoUrl: '' }
+        ],
+        activeSampleModal: null,
+        competition: {
+          active: false,
+          title: 'مسابقة المشروع الإبداعي الأول',
+          prize: 'جائزة مالية + اشتراك أدوات مجاني',
+          details: 'تحدّي يجمع بين هندسة البرومت والمونتاج والتصميم لأفضل مشروع متكامل.'
+        },
+        // Only admin code exists by default — all student codes are created from Admin!
+        codes: [
+          { code: ADMIN_CODE, studentName: ADMIN_NAME, role: 'admin', deviceId: null, active: true, kicked: false }
+        ],
+        tracks: [
+          { id: 'prompt', titleAr: 'البرومت', titleEn: 'Prompt', num: '01', icon: 'terminal', submissionType: 'prompt', submissionLabel: 'مشاركة برومت نصي', description: 'إتقان هندسة الأوامر للكتابة والصور والفيديو بدقة احترافية.' },
+          { id: 'montage', titleAr: 'المونتاج', titleEn: 'Montage', num: '02', icon: 'clapperboard', submissionType: 'video', submissionLabel: 'مشاركة فيديو مونتاج', description: 'أساسيات القص، الإيقاع، الألوان، والانتقالات السينمائية.' },
+          { id: 'design', titleAr: 'التصميم', titleEn: 'Design', num: '03', icon: 'palette', submissionType: 'image', submissionLabel: 'مشاركة تصميم (صورة)', description: 'بناء الهويات البصرية والبوسترات الاحترافية خطوة بخطوة.' }
+        ],
+        lessons: [
+          {
+            id: 'p1', trackId: 'prompt', order: 1, title: 'الدرس الأول: هندسة البرومت الاحترافي', duration: '12:40', bunnyId: '',
+            summary: 'كيف تحوّل الفكرة البسيطة إلى أمر دقيق يعطيك نتائج مذهلة من أول محاولة.',
+            prompts: [{ title: 'برومت بناء هوية بصرية', text: 'Act as a senior brand director. Design a minimalist dark visual identity with clean geometric typography and crisp contrast.' }],
+            attachments: [{ name: 'ملف قواعد كتابة البرومت.pdf', url: '', size: 'PDF' }]
+          },
+          {
+            id: 'm1', trackId: 'montage', order: 1, title: 'الدرس الأول: إيقاع المونتاج وبناء التايم لاين', duration: '18:20', bunnyId: '',
+            summary: 'تأسيس مشروع احترافي من الصفر مع ضبط الإيقاع والمؤثرات الصوتية.',
+            prompts: [],
+            attachments: [{ name: 'حزمة مؤثرات صوتية SFX.zip', url: '', size: 'ZIP' }]
+          },
+          {
+            id: 'd1', trackId: 'design', order: 1, title: 'الدرس الأول: التكوين البصري والتباين الداكن', duration: '14:05', bunnyId: '',
+            summary: 'كيف تبني تصميماً داكناً فخماً بتوهّج متوازن وتباين مريح للعين.',
+            prompts: [],
+            attachments: [{ name: 'ملف مشروع مفتوح PSD.psd', url: '', size: 'PSD' }]
+          }
+        ],
+        submissions: [],
+        reactions: [],
+        comments: [],
+        notifications: [
+          { id: 'n1', title: 'أهلاً بك في كورس AH', body: 'يمكنك طلب اشتراك Gemini المجاني عبر زر «طلب اشتراكي» في الرئيسية.', time: 'اليوم', read: false }
+        ],
+        videoPlaying: false,
+        videoProgress: 0,
+        videoSpeed: 1,
+        speedMenuOpen: false,
+        videoTheaterFs: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+          // Ensure admin code from config.js always exists
+          if (!merged.codes.some(c => c.role === 'admin' && c.code === ADMIN_CODE)) {
+            merged.codes = merged.codes.filter(c => c.role !== 'admin');
+            merged.codes.unshift({ code: ADMIN_CODE, studentName: ADMIN_NAME, role: 'admin', deviceId: null, active: true, kicked: false });
+          }
+          return merged;
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      let state = loadState();
+      let videoTimer = null;
+      let deferredInstallPrompt = null;
+
+      function saveLocal() {
+        try {
+          const snap = Object.assign({}, state, { videoPlaying: false, speedMenuOpen: false, videoTheaterFs: false });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+        } catch (e) {}
+      }
+
+      async function syncPushCloud() {
+        if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return;
+        try {
+          const shared = {
+            lessons: state.lessons,
+            samplePreviews: state.samplePreviews,
+            codes: state.codes,
+            submissions: state.submissions,
+            reactions: state.reactions,
+            comments: state.comments,
+            notifications: state.notifications,
+            competition: state.competition
+          };
+          await fetch(CFG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/ah_app_state', {
+            method: 'POST',
+            headers: {
+              'apikey': CFG.SUPABASE_ANON_KEY,
+              'Authorization': 'Bearer ' + CFG.SUPABASE_ANON_KEY,
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ id: 'main', payload: shared, updated_at: new Date().toISOString() })
+          });
+        } catch (e) {}
+      }
+
+      async function syncPullCloud() {
+        if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY) return;
+        try {
+          const res = await fetch(CFG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/ah_app_state?id=eq.main&select=payload', {
+            headers: {
+              'apikey': CFG.SUPABASE_ANON_KEY,
+              'Authorization': 'Bearer ' + CFG.SUPABASE_ANON_KEY
+            }
+          });
+          const rows = await res.json();
+          if (rows && rows[0] && rows[0].payload) {
+            Object.assign(state, rows[0].payload);
+            // If logged-in student was kicked by admin, sign them out immediately!
+            if (state.currentUser && state.currentUser.role === 'student') {
+              const rec = state.codes.find(c => c.code === state.currentUser.code);
+              if (!rec || !rec.active || rec.kicked) {
+                state.currentUser = null;
+                state.screen = 'landing';
+                showToast('تم إيقاف حسابك من قبل الإدارة', 'error');
+              }
+            }
+            saveLocal();
+            renderLiveScreen();
+          }
+        } catch (e) {}
+      }
+
+      function saveState() {
+        saveLocal();
+        syncPushCloud();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function normalizeArabicName(str) {
+        return String(str || '')
+          .trim()
+          .replace(/\s+/g, ' ')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .toLowerCase();
+      }
+
+      function generateEasyUniqueCode() {
+        const used = new Set(state.codes.map(c => String(c.code)));
+        for (let attempt = 0; attempt < 200; attempt++) {
+          const d1 = Math.floor(1 + Math.random() * 9);
+          const d2 = Math.floor(Math.random() * 10);
+          const d3 = Math.floor(Math.random() * 10);
+          const patterns = [
+            `${d1}${d1}${d2}${d2}${d3}${d3}`,
+            `${d1}${d2}${d1}${d2}${d3}${d3}`,
+            `${d1}${d1}00${d2}${d3}`,
+            `${d1}${d2}0${d1}${d2}0`
+          ];
+          const cand = patterns[attempt % patterns.length];
+          if (!used.has(cand) && cand !== ADMIN_CODE) return cand;
+        }
+        let fallback = String(Math.floor(100000 + Math.random() * 899999));
+        while (used.has(fallback)) fallback = String(Math.floor(100000 + Math.random() * 899999));
+        return fallback;
+      }
+
+      function normalizeEmbedUrl(raw) {
+        const s = (raw || '').trim();
+        if (!s) return { kind: 'none', url: '' };
+        if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(s)) return { kind: 'video', url: s };
+        const ytShort = s.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+        if (ytShort) return { kind: 'iframe', url: `https://www.youtube-nocookie.com/embed/${ytShort[1]}?rel=0&modestbranding=1&playsinline=1` };
+        const ytShorts = s.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/);
+        if (ytShorts) return { kind: 'iframe', url: `https://www.youtube-nocookie.com/embed/${ytShorts[1]}?rel=0&modestbranding=1&playsinline=1` };
+        const ytWatch = s.match(/youtube\.com\/watch\?v=([a-zA-Z0-9_-]{6,})/);
+        if (ytWatch) return { kind: 'iframe', url: `https://www.youtube-nocookie.com/embed/${ytWatch[1]}?rel=0&modestbranding=1&playsinline=1` };
+        if (s.includes('youtube.com/embed/')) return { kind: 'iframe', url: s.replace('youtube.com/embed/', 'youtube-nocookie.com/embed/') };
+        if (s.startsWith('http://') || s.startsWith('https://')) return { kind: 'iframe', url: s };
+        if (BUNNY_LIB) return { kind: 'iframe', url: `https://iframe.mediadelivery.net/embed/${encodeURIComponent(BUNNY_LIB)}/${encodeURIComponent(s)}?autoplay=false&preload=true&responsive=true` };
+        return { kind: 'none', url: '' };
+      }
+
+      function showToast(msg, tone) {
+        const host = document.getElementById('toastHost');
+        if (!host) return;
+        const el = document.createElement('div');
+        const accent = tone === 'error'
+          ? 'border-red-400/50 bg-red-950/95 text-red-100'
+          : 'border-white/15 bg-neutral-900/95 text-white';
+        el.className = 'px-4 py-2.5 rounded-2xl border backdrop-blur-xl text-xs font-semibold shadow-2xl text-center animate-in ' + accent;
+        el.textContent = msg;
+        host.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2500);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label || 'تم النسخ بنجاح ✓')).catch(() => fallbackCopy(text, label));
+        } else { fallbackCopy(text, label); }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(label || 'تم النسخ بنجاح ✓'); }
+        catch (e) { showToast('تعذر النسخ تلقائياً', 'error'); }
+        ta.remove();
+      }
+
+      function getStudentPoints(code) {
+        return state.submissions
+          .filter(s => s.studentCode === code && typeof s.score === 'number')
+          .reduce((acc, s) => acc + s.score, 0);
+      }
+
+      function navigate(screen) {
+        if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+        state.videoPlaying = false;
+        state.speedMenuOpen = false;
+        state.videoTheaterFs = false;
+        // Strict role guard: students can NEVER open admin screen
+        if (screen === 'admin' && (!state.currentUser || state.currentUser.role !== 'admin')) {
+          screen = state.currentUser ? 'home' : 'landing';
+        }
+        state.screen = screen;
+        saveLocal();
+        renderLiveScreen();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateLayoutWidth() {
+        const container = document.getElementById('liveAppView');
+        if (!container) return;
+        if (state.screen === 'lesson') {
+          container.classList.remove('max-w-md');
+          container.classList.add('max-w-2xl');
+        } else {
+          container.classList.remove('max-w-2xl');
+          container.classList.add('max-w-md');
+        }
+      }
+
+      function updateDock() {
+        const dock = document.getElementById('bottomDock');
+        const adminBtn = document.getElementById('dockAdminBtn');
+        const showDock = state.currentUser && !['landing', 'login'].includes(state.screen) && !state.videoTheaterFs;
+        if (!showDock) {
+          dock.classList.add('hidden');
+          return;
+        }
+        dock.classList.remove('hidden');
+
+        // Hide Admin button completely for students!
+        if (adminBtn) {
+          adminBtn.classList.toggle('hidden', state.currentUser.role !== 'admin');
+        }
+
+        const unread = state.notifications.some(n => !n.read);
+        const dot = document.getElementById('dockNotifDot');
+        if (dot) dot.classList.toggle('hidden', !unread);
+
+        document.querySelectorAll('.dock-btn').forEach(btn => {
+          const target = btn.getAttribute('data-nav');
+          const active = state.screen === target || (target === 'home' && ['track', 'lesson'].includes(state.screen));
+          btn.className = 'dock-btn tactile relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-full ' +
+            (active ? 'bg-red-500/20 text-red-300 shadow-[inset_0_0_12px_rgba(239,68,68,0.28)]' : 'text-neutral-400 hover:text-white') +
+            (target === 'admin' && state.currentUser.role !== 'admin' ? ' hidden' : '');
+        });
+      }
+
+      function renderLiveScreen() {
+        const root = document.getElementById('screenRoot');
+        if (!root) return;
+        updateLayoutWidth();
+
+        if (state.screen === 'landing') root.innerHTML = renderLanding();
+        else if (state.screen === 'login') root.innerHTML = renderLogin();
+        else if (state.screen === 'home') root.innerHTML = renderHome();
+        else if (state.screen === 'track') root.innerHTML = renderTrack();
+        else if (state.screen === 'lesson') root.innerHTML = renderLesson();
+        else if (state.screen === 'profile') root.innerHTML = renderProfile();
+        else if (state.screen === 'notifications') root.innerHTML = renderNotifications();
+        else if (state.screen === 'admin') root.innerHTML = renderAdmin();
+
+        const fsOverlay = document.getElementById('fullscreenOverlay');
+        if (fsOverlay) {
+          if (state.screen === 'lesson' && state.videoTheaterFs && state.currentUser) {
+            const lesson = state.lessons.find(l => l.id === state.selectedLessonId) || state.lessons[0];
+            fsOverlay.innerHTML = `<div class="fs-stage">${renderPlayerInner(lesson, state.currentUser, true)}</div>`;
+            fsOverlay.classList.remove('hidden');
+          } else {
+            fsOverlay.innerHTML = '';
+            fsOverlay.classList.add('hidden');
+          }
+        }
+        updateDock();
+        bindScreenEvents();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderLanding() {
+        const items = [
+          { icon: 'terminal', title: 'طريقة كتابة البرومتات', desc: 'صياغة أوامر دقيقة للصور والفيديو والنصوص.' },
+          { icon: 'clapperboard', title: 'أساسيات المونتاج والتصاميم', desc: 'تأسيس بصري متين وألوان متناسقة.' },
+          { icon: 'layers', title: 'عمل مشاريع احترافية', desc: 'تطبيقات عملية كاملة جاهزة للنشر.' },
+          { icon: 'book-open-check', title: 'شرح كامل للمشاريع بالتفصيل', desc: 'تفكيك كل خطوة بوضوح وهدوء.' },
+          { icon: 'sparkles', title: 'مشاركة فعالة بعد كل درس', desc: 'تطبيق خاص وتقييم مباشر بالنقاط.' }
+        ];
+        const sample = state.activeSampleModal;
+        const sampleMedia = sample ? normalizeEmbedUrl(sample.videoUrl) : { kind: 'none', url: '' };
+        return `
+          <div class="relative animate-in space-y-4">
+            <div class="horizon-orb absolute -top-10 inset-x-0 h-44"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2">
+              <img src="${LOGO_SRC}" alt="AH" class="h-7 w-auto object-contain" />
+              <span class="whitespace-nowrap px-2.5 py-0.5 rounded-full bg-red-500/12 border border-red-500/30 text-red-200 text-[10px] font-semibold flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-red-500 pulse-soft"></span>
+                <span>اشتراك Gemini مجاني شهر</span>
+              </span>
+            </div>
+
+            <div class="aura-card rounded-[26px] px-4 pt-2 pb-4 text-center overflow-hidden">
+              <div class="relative mx-auto w-44 h-44 flex items-end justify-center">
+                <div class="absolute inset-x-4 bottom-2 h-28 rounded-full bg-red-600/22 blur-3xl"></div>
+                <img src="${PORTRAIT_SRC}" alt="المدرب علي حيدر" class="portrait-cutout-fade relative z-10 h-full w-auto object-contain" />
+              </div>
+
+              <div class="relative z-20 -mt-4 mb-3 inline-flex flex-col items-center px-3.5 py-1 rounded-xl bg-[#090607]/95 border border-white/10 backdrop-blur-xl">
+                <div class="flex items-center gap-1.5 text-xs font-bold text-white">
+                  <span class="w-1.5 h-1.5 rounded-full bg-red-500 shadow-[0_0_8px_#ef4444]"></span>
+                  <span>المدرب علي حيدر</span>
+                </div>
+                <div class="text-[10px] text-neutral-400">خبرة 5 سنوات في التصوير والمونتاج والتصميم</div>
+              </div>
+
+              <div class="relative z-10">
+                <h1 class="hero-title-highlight text-xl font-bold leading-snug">كورس الذكاء الاصطناعي</h1>
+                <div class="mt-0.5 flex items-center justify-center gap-2">
+                  <span class="h-px w-5 bg-gradient-to-l from-red-500/60 to-transparent"></span>
+                  <span class="text-xs font-semibold text-neutral-200">المونتاج والتصاميم</span>
+                  <span class="h-px w-5 bg-gradient-to-r from-red-500/60 to-transparent"></span>
+                </div>
+                <p class="text-[11px] text-neutral-400 mt-1.5">مع اشتراك <span class="font-en text-red-300 font-semibold">Gemini</span> مجاني لمدة شهر واحد</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between px-1">
+                <h2 class="text-xs font-bold text-neutral-200">ماذا تتعلم بهذا الكورس؟</h2>
+                <span class="text-[10px] text-red-400 font-semibold">5 محاور</span>
+              </div>
+              <div class="space-y-1.5">
+                ${items.map(it => `
+                  <div class="aura-card tactile rounded-xl px-3 py-2.5 flex items-center gap-3">
+                    <div class="w-8 h-8 shrink-0 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400">
+                      <i data-lucide="${it.icon}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-white leading-tight">${it.title}</div>
+                      <div class="text-[10px] text-neutral-400 mt-0.5">${it.desc}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between px-1">
+                <h2 class="text-xs font-bold text-neutral-200">نماذج من الشرح</h2>
+                <span class="text-[10px] text-neutral-400">معاينة مجانية</span>
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                ${state.samplePreviews.length ? state.samplePreviews.map(sp => `
+                  <button type="button" data-play-sample="${sp.id}" class="aura-card tactile rounded-xl p-3 flex items-center justify-between gap-2.5 text-right">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="w-9 h-9 shrink-0 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-300">
+                        <i data-lucide="play" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${escapeHtml(sp.title)}</div>
+                        <div class="text-[10px] text-neutral-400 mt-0.5 font-en">${escapeHtml(sp.tag)} · ${escapeHtml(sp.duration)} · 720p</div>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold text-red-300 shrink-0 px-2.5 py-1 rounded-full bg-red-500/12 border border-red-500/25">مشاهدة</span>
+                  </button>
+                `).join('') : `<div class="aura-card rounded-xl p-3 text-center text-[11px] text-neutral-400">قريباً سيتم رفع نماذج الشرح من الإدارة.</div>`}
+              </div>
+            </div>
+
+            ${sample ? `
+              <div class="aura-card rounded-2xl p-3 border-red-500/40 space-y-2 animate-in">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white">${escapeHtml(sample.title)}</span>
+                  <button id="closeSampleBtn" type="button" class="tactile text-xs text-red-400 font-bold">إغلاق ✕</button>
+                </div>
+                <div class="relative aspect-video rounded-xl bg-black border border-white/10 flex flex-col items-center justify-center overflow-hidden">
+                  ${sampleMedia.kind === 'video'
+                    ? `<video src="${escapeHtml(sampleMedia.url)}" controls playsinline class="w-full h-full bg-black"></video>`
+                    : sampleMedia.kind === 'iframe'
+                    ? `<iframe src="${escapeHtml(sampleMedia.url)}" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full border-0" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+                    : `<i data-lucide="play-circle" class="w-10 h-10 text-red-500 mb-1"></i><span class="text-[11px] text-neutral-400">أضف رابط الفيديو لهذا النموذج من لوحة الإدارة</span>`}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-1 pb-4">
+              <button id="goLoginBtn" type="button" class="pill-cta w-full py-3.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
+                <span>سجّل الآن</span>
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderLogin() {
+        return `
+          <div class="animate-in pt-4">
+            <button id="backLandingBtn" type="button" class="tactile mb-5 inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300 hover:text-white">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>الرجوع للواجهة</span>
+            </button>
+
+            <div class="aura-card rounded-[28px] p-5 relative overflow-hidden">
+              <div class="relative z-10 text-center">
+                <h2 class="text-base font-bold text-white">تسجيل الدخول للكورس</h2>
+                <p class="text-[11px] text-neutral-400 mt-1">أدخل اسمك والرمز الخاص بك (مقفول على جهاز واحد)</p>
+
+                <div class="mt-5 text-right">
+                  <label for="loginName" class="block text-xs font-semibold text-neutral-300 mb-1.5">الاسم الكامل</label>
+                  <input id="loginName" type="text" placeholder="اكتب اسمك هنا..." class="w-full px-3.5 py-3 rounded-xl bg-black/70 border border-white/10 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                </div>
+
+                <div class="mt-4 text-right">
+                  <label class="block text-xs font-semibold text-neutral-300 mb-2">الرمز الخاص (6 أرقام)</label>
+                  <div class="grid grid-cols-6 gap-1.5" dir="ltr">
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="0" />
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="1" />
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="2" />
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="3" />
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="4" />
+                    <input class="code-box text-center py-3 rounded-xl text-base font-en font-bold text-white" maxlength="1" inputmode="numeric" data-otp="5" />
+                  </div>
+                </div>
+
+                <div id="loginError" class="hidden mt-3 p-2.5 rounded-xl bg-red-950/80 border border-red-500/40 text-[11px] font-semibold text-red-200"></div>
+
+                <button id="submitLoginBtn" type="button" class="pill-cta mt-6 w-full py-3.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
+                  <span>تأكيد الدخول</span>
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHome() {
+        const user = state.currentUser;
+        const points = getStudentPoints(user.code);
+        const bars = [32, 54, 42, 82, 65, 94, 70, 48];
+        const comp = state.competition;
+        return `
+          <div class="animate-in space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <button id="openProfileQuick" type="button" class="tactile w-10 h-10 rounded-full overflow-hidden border border-red-500/40 bg-neutral-900 flex items-center justify-center text-xs font-bold text-red-200">
+                  ${user.avatar ? `<img src="${user.avatar}" alt="avatar" class="w-full h-full object-cover" />` : escapeHtml(user.name.slice(0, 1))}
+                </button>
+                <div>
+                  <div class="text-[11px] text-neutral-400">هلا بيك</div>
+                  <div class="text-sm font-bold text-white">${escapeHtml(user.name)}</div>
+                </div>
+              </div>
+              <img src="${LOGO_SRC}" alt="AH" class="h-6 w-auto" />
+            </div>
+
+            <div class="aura-card rounded-[24px] p-4 overflow-hidden">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <div class="text-[11px] text-neutral-400">رصيد نقاط المشاركات</div>
+                  <div class="flex items-baseline gap-1.5 mt-0.5">
+                    <span class="text-2xl font-bold font-en text-white">${points}</span>
+                    <span class="text-xs font-semibold text-red-400">نقطة</span>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-semibold text-neutral-300">سقف الدرس: 10</span>
+              </div>
+              <div class="flex items-end justify-between gap-2 h-14 pt-1 px-1">
+                ${bars.map((h, i) => `
+                  <button type="button" data-bar-idx="${i}" class="tactile flex-1 rounded-full ${i === 5 ? 'bg-red-500 shadow-[0_0_12px_#ef4444]' : 'bg-white/10 hover:bg-red-500/50'}" style="height:${h}%"></button>
+                `).join('')}
+              </div>
+              <div id="barReadout" class="text-[10px] text-neutral-400 mt-2 text-center">المس أي عمود لاستعراض نشاطك</div>
+            </div>
+
+            <a href="${WHATSAPP_SUB_URL}" target="_blank" rel="noopener noreferrer" class="aura-card tactile rounded-2xl p-3.5 flex items-center justify-between gap-3 border-red-500/30">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-300">
+                  <i data-lucide="gift" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-xs font-bold text-white">طلب اشتراكي</div>
+                  <div class="text-[10px] text-neutral-400 mt-0.5">تفعيل اشتراك Gemini مجاني لمدة شهر عبر واتساب</div>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-red-500 text-white text-[10px] font-bold shrink-0 flex items-center gap-1">
+                <span>واتساب</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </span>
+            </a>
+
+            <div>
+              <div class="flex items-center justify-between mb-2.5 px-1">
+                <h2 class="text-xs font-bold text-neutral-200">قوائم الكورس</h2>
+                <span class="text-[10px] text-neutral-400">اختر القائمة للبدء</span>
+              </div>
+              <div class="space-y-2.5">
+                ${state.tracks.map(t => {
+                  const count = state.lessons.filter(l => l.trackId === t.id).length;
+                  return `
+                    <button type="button" data-open-track="${t.id}" class="aura-card tactile w-full text-right rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-red-500/12 border border-red-500/25 flex items-center justify-center text-red-400">
+                          <i data-lucide="${t.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white">${t.titleAr}</span>
+                            <span class="font-en text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-red-300">${t.num} · ${t.titleEn}</span>
+                          </div>
+                          <div class="text-[11px] text-neutral-400 mt-0.5">${count} دروس · ${t.submissionLabel}</div>
+                        </div>
+                      </div>
+                      <i data-lucide="chevron-left" class="w-4 h-4 text-neutral-500 shrink-0"></i>
+                    </button>
+                  `;
+                }).join('')}
+
+                <div id="competitionCard" class="aura-card ${comp.active ? 'tactile border-red-500/40' : 'opacity-80'} rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl ${comp.active ? 'bg-red-500/20 border-red-400/40 text-red-300' : 'bg-white/5 border-white/10 text-neutral-500'} border flex items-center justify-center">
+                      <i data-lucide="trophy" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-bold text-white">${comp.active ? escapeHtml(comp.title) : 'المسابقة'}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${comp.active ? 'bg-red-500 text-white' : 'bg-white/5 text-red-300 border border-white/10'}">${comp.active ? 'مفعّلة الآن' : 'قريباً'}</span>
+                      </div>
+                      <div class="text-[11px] text-neutral-400 mt-0.5">${comp.active ? escapeHtml(comp.prize) : 'سيتم تفعيلها لاحقاً من الإدارة'}</div>
+                    </div>
+                  </div>
+                  <i data-lucide="${comp.active ? 'sparkles' : 'lock'}" class="w-4 h-4 text-neutral-500 shrink-0"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTrack() {
+        const track = state.tracks.find(t => t.id === state.selectedTrackId) || state.tracks[0];
+        const lessons = state.lessons.filter(l => l.trackId === track.id).sort((a, b) => a.order - b.order);
+        return `
+          <div class="animate-in space-y-4">
+            <button id="backHomeBtn" type="button" class="tactile inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>الرجوع للقوائم</span>
+            </button>
+
+            <div class="aura-card rounded-2xl p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="font-en text-[10px] font-semibold text-red-400">${track.num} · ${track.titleEn}</span>
+                  <h2 class="text-base font-bold text-white mt-0.5">قائمة ${track.titleAr}</h2>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-red-500/12 border border-red-500/25 flex items-center justify-center text-red-400">
+                  <i data-lucide="${track.icon}" class="w-5 h-5"></i>
+                </div>
+              </div>
+              <p class="text-xs text-neutral-400 mt-1.5">${track.description}</p>
+            </div>
+
+            <div class="space-y-2.5">
+              ${lessons.length ? lessons.map(ls => {
+                const sub = state.submissions.find(s => s.lessonId === ls.id && s.studentCode === state.currentUser.code);
+                const badge = sub
+                  ? (typeof sub.score === 'number'
+                      ? `<span class="px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 text-[10px] font-bold">${sub.score} / 10</span>`
+                      : `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[10px] font-semibold">بانتظار التقييم</span>`)
+                  : `<span class="text-[10px] font-en text-neutral-400">${escapeHtml(ls.duration)}</span>`;
+                return `
+                  <button type="button" data-open-lesson="${ls.id}" class="aura-card tactile w-full text-right rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs font-bold text-white">${escapeHtml(ls.title)}</div>
+                      <div class="text-[10px] text-neutral-400 mt-1 flex items-center gap-2">
+                        <span>720p</span>
+                        <span>•</span>
+                        <span>${ls.attachments.length} ملحقات</span>
+                        ${ls.prompts.length ? `<span>•</span><span>${ls.prompts.length} برومت</span>` : ''}
+                      </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1 shrink-0">
+                      ${badge}
+                      <i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i>
+                    </div>
+                  </button>
+                `;
+              }).join('') : `<div class="aura-card rounded-2xl p-5 text-center text-xs text-neutral-400">لا توجد دروس في هذه القائمة بعد.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPlayerInner(lesson, user, isFs) {
+        const media = normalizeEmbedUrl(lesson.bunnyId);
+        const speeds = [0.75, 1, 1.25, 1.5, 2];
+        return `
+          ${media.kind === 'video' ? `
+            <video id="${isFs ? 'fsHtmlVideo' : 'inlineHtmlVideo'}" src="${escapeHtml(media.url)}" controls playsinline class="absolute inset-0 w-full h-full bg-black z-10"></video>
+          ` : media.kind === 'iframe' ? `
+            <iframe src="${escapeHtml(media.url)}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" class="absolute inset-0 w-full h-full border-0 z-10" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          ` : `
+            <div class="absolute inset-0 bg-gradient-to-br from-[#120709] via-[#050304] to-[#0a0406]"></div>
+            <div class="absolute inset-0 bg-grid-fade opacity-40"></div>
+          `}
+
+          <div class="watermark-float absolute z-20 px-2 py-0.5 rounded bg-black/45 border border-white/10 text-[10px] font-semibold text-white/65">
+            ${escapeHtml(user.name)} · #${escapeHtml(user.code)}
+          </div>
+
+          <div class="absolute top-2.5 inset-x-3 z-20 flex items-center justify-between pointer-events-none">
+            <div class="flex items-center gap-1.5">
+              <span class="font-en text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/75 border border-red-500/35 text-red-300">720p HD</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-black/70 border border-white/10 text-neutral-300">محمي</span>
+            </div>
+            ${isFs ? `
+              <button id="exitTheaterBtn" type="button" class="pointer-events-auto tactile px-3 py-1 rounded-full bg-black/85 border border-white/25 text-white text-xs font-bold flex items-center gap-1">
+                <i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+                <span>خروج</span>
+              </button>
+            ` : ''}
+          </div>
+
+          ${media.kind === 'none' ? `
+            <div class="relative z-20 flex items-center gap-5">
+              <button id="seekBackBtn" type="button" class="tactile w-10 h-10 rounded-full bg-black/60 border border-white/15 flex items-center justify-center text-neutral-200" aria-label="رجوع 10 ثواني">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+              <button id="togglePlayBtn" type="button" class="tactile w-14 h-14 rounded-full bg-red-500/90 border border-red-300/40 flex items-center justify-center text-white shadow-[0_0_28px_rgba(239,68,68,0.5)]">
+                <i data-lucide="${state.videoPlaying ? 'pause' : 'play'}" class="w-6 h-6"></i>
+              </button>
+              <button id="seekFwdBtn" type="button" class="tactile w-10 h-10 rounded-full bg-black/60 border border-white/15 flex items-center justify-center text-neutral-200" aria-label="تقديم 10 ثواني">
+                <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <div class="absolute inset-x-0 bottom-0 z-20 px-3 pt-6 pb-2.5 bg-gradient-to-t from-black via-black/80 to-transparent">
+              <input id="videoScrub" type="range" min="0" max="100" value="${state.videoProgress}" class="w-full accent-red-500 h-1 cursor-pointer" />
+              <div class="flex items-center justify-between mt-2">
+                <div class="text-[11px] font-en text-neutral-300">${escapeHtml(lesson.duration)}</div>
+                <div class="flex items-center gap-2 relative">
+                  ${state.speedMenuOpen ? `
+                    <div class="absolute bottom-8 left-0 flex items-center gap-1 p-1 rounded-xl bg-neutral-950/95 border border-white/15 shadow-2xl">
+                      ${speeds.map(sp => `
+                        <button type="button" data-set-speed="${sp}" class="tactile font-en px-2 py-1 rounded-lg text-[10px] font-bold ${state.videoSpeed === sp ? 'bg-red-500 text-white' : 'text-neutral-300 hover:bg-white/10'}">${sp}x</button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                  <button id="speedBtn" type="button" class="tactile font-en px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-[11px] font-bold text-white">${state.videoSpeed}x</button>
+                  <button id="fullscreenBtn" type="button" class="tactile p-1.5 rounded-lg bg-white/10 border border-white/10 text-white" aria-label="ملء الشاشة">
+                    <i data-lucide="${isFs ? 'minimize-2' : 'maximize-2'}" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderLesson() {
+        const lesson = state.lessons.find(l => l.id === state.selectedLessonId) || state.lessons[0];
+        const track = state.tracks.find(t => t.id === lesson.trackId) || state.tracks[0];
+        const user = state.currentUser;
+        const mySub = state.submissions.find(s => s.lessonId === lesson.id && s.studentCode === user.code);
+        const myReact = state.reactions.find(r => r.lessonId === lesson.id && r.studentCode === user.code);
+        const myComments = state.comments.filter(c => c.lessonId === lesson.id && c.studentCode === user.code);
+
+        return `
+          <div class="animate-in space-y-4">
+            <div class="flex items-center justify-between">
+              <button id="backTrackBtn" type="button" class="tactile inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-300">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <span>دروس ${track.titleAr}</span>
+              </button>
+              <button id="topFullscreenBtn" type="button" class="tactile px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-neutral-200 flex items-center gap-1">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-red-400"></i>
+                <span>ملء الشاشة</span>
+              </button>
+            </div>
+
+            <!-- Inline Dark 720p Video Player -->
+            <div id="videoFrame" class="aura-card rounded-2xl overflow-hidden select-none" oncontextmenu="return false;">
+              <div class="relative aspect-video bg-black flex items-center justify-center overflow-hidden">
+                ${!state.videoTheaterFs ? renderPlayerInner(lesson, user, false) : `<div class="text-xs text-neutral-400">يعمل بوضع ملء الشاشة</div>`}
+              </div>
+              <div class="p-4 space-y-3">
+                <div>
+                  <h2 class="text-sm font-bold text-white">${escapeHtml(lesson.title)}</h2>
+                  <p class="text-xs text-neutral-400 mt-1 leading-relaxed">${escapeHtml(lesson.summary)}</p>
+                </div>
+
+                <!-- Like / Dislike & Comment Bar (Reaches Admin) -->
+                <div class="pt-3 border-t border-white/10 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] text-neutral-400">تقييمك للدرس:</span>
+                    <div class="flex items-center gap-2">
+                      <button id="reactLikeBtn" type="button" class="tactile px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 ${myReact && myReact.value === 'like' ? 'bg-red-500 border-red-400 text-white' : 'bg-white/5 border-white/10 text-neutral-300'}">
+                        <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i>
+                        <span>إعجاب</span>
+                      </button>
+                      <button id="reactDislikeBtn" type="button" class="tactile px-3 py-1.5 rounded-full border text-xs font-bold flex items-center gap-1.5 ${myReact && myReact.value === 'dislike' ? 'bg-neutral-700 border-neutral-500 text-white' : 'bg-white/5 border-white/10 text-neutral-300'}">
+                        <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i>
+                        <span>لم يعجبني</span>
+                      </button>
+                    </div>
+                  </div>
+                  <form id="lessonCommentForm" class="flex items-center gap-2">
+                    <input id="lessonCommentInput" type="text" placeholder="اكتب تعليقك أو سؤالك حول الفيديو للإدارة..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/70 border border-white/10 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                    <button type="submit" class="tactile px-3.5 py-2 rounded-xl bg-red-500 text-white text-xs font-bold shrink-0">إرسال</button>
+                  </form>
+                  ${myComments.length ? `
+                    <div class="space-y-1.5">
+                      ${myComments.map(cm => `
+                        <div class="px-3 py-2 rounded-xl bg-black/50 border border-white/5 text-[11px] text-neutral-300 flex items-center justify-between gap-2">
+                          <span class="min-w-0 break-words">${escapeHtml(cm.text)}</span>
+                          <span class="text-[9.5px] text-neutral-500 shrink-0">${escapeHtml(cm.time)}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+
+            <!-- Copyable Prompts -->
+            ${lesson.prompts.length ? `
+              <div class="aura-card rounded-2xl p-4 space-y-2.5 overflow-hidden">
+                <div class="text-xs font-bold text-red-400 flex items-center gap-1.5">
+                  <i data-lucide="terminal" class="w-4 h-4"></i>
+                  <span>أوامر وبرومتات الدرس</span>
+                </div>
+                ${lesson.prompts.map((pr, idx) => `
+                  <div class="rounded-xl bg-black/70 border border-white/10 p-3 overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                      <span class="text-xs font-semibold text-white truncate">${escapeHtml(pr.title)}</span>
+                      <button type="button" data-copy-prompt="${idx}" class="tactile shrink-0 px-2.5 py-1 rounded-lg bg-red-500/15 border border-red-500/30 text-[11px] font-bold text-red-300 flex items-center gap-1">
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                        <span>نسخ</span>
+                      </button>
+                    </div>
+                    <p class="text-[11px] font-en text-neutral-300 leading-relaxed break-words" dir="ltr">${escapeHtml(pr.text)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <!-- Real Downloadable Attachments -->
+            <div class="aura-card rounded-2xl p-4 space-y-2.5 overflow-hidden">
+              <div class="text-xs font-bold text-red-400 flex items-center gap-1.5">
+                <i data-lucide="paperclip" class="w-4 h-4"></i>
+                <span>ملحقات الدرس</span>
+              </div>
+              ${lesson.attachments.length ? lesson.attachments.map(att => att.url ? `
+                <a href="${escapeHtml(att.url)}" target="_blank" rel="noopener noreferrer" class="tactile w-full flex items-center justify-between gap-2 p-3 rounded-xl bg-black/60 border border-white/10 hover:border-red-500/40">
+                  <div class="flex items-center gap-2.5 text-right min-w-0">
+                    <i data-lucide="file-down" class="w-4 h-4 text-red-400 shrink-0"></i>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-white truncate">${escapeHtml(att.name)}</div>
+                      <div class="text-[10px] font-en text-neutral-400">${escapeHtml(att.size || 'ملف')}</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold text-red-400 shrink-0">تحميل ↗</span>
+                </a>
+              ` : `
+                <button type="button" data-download-att="${escapeHtml(att.name)}" class="tactile w-full flex items-center justify-between gap-2 p-3 rounded-xl bg-black/60 border border-white/10">
+                  <div class="flex items-center gap-2.5 text-right min-w-0">
+                    <i data-lucide="file-down" class="w-4 h-4 text-red-400 shrink-0"></i>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-white truncate">${escapeHtml(att.name)}</div>
+                      <div class="text-[10px] text-neutral-400">أضف رابط التحميل من لوحة الإدارة</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold text-neutral-400 shrink-0">ملحق</span>
+                </button>
+              `).join('') : `<div class="text-xs text-neutral-400">لا توجد ملحقات لهذا الدرس.</div>`}
+            </div>
+
+            <!-- Private Lesson Submission -->
+            <div class="aura-card rounded-2xl p-4 space-y-3 overflow-hidden">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <i data-lucide="send" class="w-4 h-4 text-red-400"></i>
+                  <span>${track.submissionLabel}</span>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-neutral-300 shrink-0">خاصة · لك وللإدارة</span>
+              </div>
+
+              ${mySub ? `
+                <div class="rounded-xl bg-black/65 border border-red-500/25 p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-neutral-200">مشاركتك المرسلة</span>
+                    <div class="flex items-center gap-1.5">
+                      ${typeof mySub.score === 'number'
+                        ? `<span class="px-2.5 py-0.5 rounded-full bg-red-500 text-white text-xs font-bold">${mySub.score} / 10</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-semibold">بانتظار التقييم</span>`}
+                      <button type="button" data-del-mysub="${mySub.id}" class="tactile px-2 py-0.5 rounded-lg bg-red-950/80 border border-red-500/35 text-red-200 text-[10px] font-bold flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                        <span>حذف</span>
+                      </button>
+                    </div>
+                  </div>
+                  ${mySub.mediaPreview && mySub.mediaKind === 'image' ? `<img src="${mySub.mediaPreview}" alt="مشاركة" class="w-full max-h-44 object-cover rounded-lg border border-white/10" />` : ''}
+                  ${mySub.mediaPreview && mySub.mediaKind === 'video' ? `<video src="${mySub.mediaPreview}" controls playsinline class="w-full max-h-48 rounded-lg border border-white/10 bg-black"></video>` : ''}
+                  ${mySub.fileName && mySub.mediaKind === 'file' ? `<div class="flex items-center gap-2 p-2 rounded-lg bg-white/5 border border-white/10 text-[11px] text-neutral-200"><i data-lucide="file" class="w-4 h-4 text-red-400"></i><span class="truncate">${escapeHtml(mySub.fileName)}</span></div>` : ''}
+                  <p class="text-xs text-neutral-200 break-words">${escapeHtml(mySub.content)}</p>
+                  ${mySub.feedback ? `<div class="text-[11px] text-red-300 border-t border-white/10 pt-2">ملاحظة المدرب: ${escapeHtml(mySub.feedback)}</div>` : ''}
+                </div>
+              ` : ''}
+
+              <form id="submissionForm" class="space-y-2.5">
+                <label class="tactile flex items-center justify-center gap-2 w-full p-3 rounded-xl border border-dashed border-white/20 bg-black/55 text-center text-xs text-neutral-200 hover:border-red-500/45">
+                  <i data-lucide="upload" class="w-4 h-4 text-red-400 shrink-0"></i>
+                  <input id="subFileInput" type="file" accept="image/*,video/*,.pdf,.zip,.psd,.txt,.docx" class="hidden" />
+                  <span id="subFileLabel" class="truncate">رفع ملف أو فيديو أو صورة من جهازك</span>
+                </label>
+                ${track.submissionType === 'video' ? `
+                  <input id="subVideoUrl" type="url" placeholder="أو الصق رابط الفيديو (اختياري)..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                ` : ''}
+                <textarea id="subTextInput" rows="3" placeholder="${track.submissionType === 'prompt' ? 'اكتب البرومت اللي طبّقته هنا...' : 'أضف وصفاً أو ملاحظة مع مشاركتك...'}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500"></textarea>
+                <button type="submit" class="pill-cta w-full py-3 rounded-full font-bold text-xs">إرسال المشاركة للإدارة</button>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderProfile() {
+        const user = state.currentUser;
+        const points = getStudentPoints(user.code);
+        const mySubs = state.submissions.filter(s => s.studentCode === user.code);
+        return `
+          <div class="animate-in space-y-5">
+            <div class="halo-ring pb-2">
+              <div class="aura-card relative z-10 rounded-[26px] p-5 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <label class="tactile relative w-14 h-14 rounded-full overflow-hidden border-2 border-red-500/50 bg-neutral-900 flex items-center justify-center text-lg font-bold text-red-200">
+                      ${user.avatar ? `<img src="${user.avatar}" alt="صورتك" class="w-full h-full object-cover" />` : escapeHtml(user.name.slice(0, 1))}
+                      <input id="avatarUploadInput" type="file" accept="image/*" class="hidden" />
+                      <span class="absolute inset-x-0 bottom-0 py-0.5 bg-black/75 text-[9px] text-center text-neutral-200">تغيير</span>
+                    </label>
+                    <div>
+                      <div class="text-sm font-bold text-white">${escapeHtml(user.name)}</div>
+                      <div class="text-xs font-en text-neutral-400">#${escapeHtml(user.code)} · ${points} pts</div>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-[10px] font-bold text-red-200">${user.role === 'admin' ? 'المدير' : 'طالب'}</span>
+                </div>
+
+                <div class="space-y-2.5 pt-2 border-t border-white/10">
+                  <div>
+                    <label for="profileNameInput" class="block text-[11px] text-neutral-400 mb-1">تعديل الاسم</label>
+                    <input id="profileNameInput" type="text" value="${escapeHtml(user.name)}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:outline-none focus:border-red-500" />
+                  </div>
+                  <div>
+                    <label for="profileBioInput" class="block text-[11px] text-neutral-400 mb-1">نبذة قصيرة</label>
+                    <input id="profileBioInput" type="text" value="${escapeHtml(user.bio || '')}" placeholder="مثلاً: مهتم بالمونتاج والتصميم" class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/10 text-xs text-white focus:outline-none focus:border-red-500" />
+                  </div>
+                  <button id="saveProfileBtn" type="button" class="pill-cta w-full py-2.5 rounded-full font-bold text-xs">حفظ التعديلات</button>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t border-white/10 text-xs">
+                  <a href="${WHATSAPP_SUB_URL}" target="_blank" rel="noopener noreferrer" class="tactile flex items-center justify-between p-2.5 rounded-xl bg-red-500/12 border border-red-500/30">
+                    <span class="flex items-center gap-2 text-white font-semibold"><i data-lucide="gift" class="w-4 h-4 text-red-400"></i>طلب اشتراكي (Gemini مجاني)</span>
+                    <span class="text-[10px] font-bold text-red-300 flex items-center gap-1">واتساب <i data-lucide="external-link" class="w-3 h-3"></i></span>
+                  </a>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/50 border border-white/5">
+                    <span class="flex items-center gap-2 text-neutral-200"><i data-lucide="award" class="w-4 h-4 text-red-400"></i>مشاركاتي الخاصة</span>
+                    <span class="font-en font-bold text-white">${mySubs.length}</span>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/50 border border-white/5">
+                    <span class="flex items-center gap-2 text-neutral-200"><i data-lucide="smartphone" class="w-4 h-4 text-red-400"></i>قفل الجهاز الواحد</span>
+                    <span class="text-[11px] font-semibold text-red-300">موثّق ✓</span>
+                  </div>
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/50 border border-white/5">
+                    <span class="flex items-center gap-2 text-neutral-200"><i data-lucide="bell" class="w-4 h-4 text-red-400"></i>إشعارات الدروس الجديدة</span>
+                    <button id="toggleNotifBtn" type="button" class="tactile w-11 h-6 rounded-full p-0.5 transition-colors ${user.notificationsEnabled ? 'bg-red-500' : 'bg-white/15'}">
+                      <span class="block w-5 h-5 rounded-full bg-white shadow transition-transform ${user.notificationsEnabled ? '-translate-x-5' : 'translate-x-0'}"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <button id="logoutBtn" type="button" class="tactile w-full py-2.5 rounded-xl bg-red-950/60 border border-red-500/25 text-red-200 text-xs font-bold flex items-center justify-center gap-1.5">
+                  <i data-lucide="log-out" class="w-4 h-4"></i>
+                  <span>تسجيل الخروج</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderNotifications() {
+        return `
+          <div class="animate-in space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">الإشعارات</h2>
+              <button id="markAllReadBtn" type="button" class="tactile text-xs font-semibold text-red-400">تحديد الكل كمقروء</button>
+            </div>
+            <div class="space-y-2.5">
+              ${state.notifications.map(n => `
+                <div class="aura-card rounded-2xl p-3.5 ${n.read ? 'opacity-65' : 'border-red-500/35'}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                      ${!n.read ? '<span class="w-2 h-2 rounded-full bg-red-500"></span>' : ''}
+                      ${escapeHtml(n.title)}
+                    </span>
+                    <span class="text-[10px] text-neutral-500">${escapeHtml(n.time)}</span>
+                  </div>
+                  <p class="text-xs text-neutral-300 mt-1">${escapeHtml(n.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderAdmin() {
+        const tab = state.adminTab;
+        const tabs = [
+          { id: 'lessons', label: 'الدروس' },
+          { id: 'students', label: 'الطلاب' },
+          { id: 'submissions', label: 'التقييم' },
+          { id: 'reactions', label: 'التفاعلات' },
+          { id: 'samples', label: 'النماذج' },
+          { id: 'competition', label: 'المسابقة' }
+        ];
+        const students = state.codes.filter(c => c.role === 'student');
+        return `
+          <div class="animate-in space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-red-400">لوحة الإدارة الخاصة</div>
+                <h2 class="text-base font-bold text-white">${escapeHtml(ADMIN_NAME)}</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-[10px] font-en font-bold text-red-200">ADMIN</span>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-2xl bg-neutral-950 border border-white/10">
+              ${tabs.map(t => `
+                <button type="button" data-admin-tab="${t.id}" class="tactile py-2 rounded-xl text-[11px] font-bold ${tab === t.id ? 'bg-red-500 text-white' : 'text-neutral-400'}">${t.label}</button>
+              `).join('')}
+            </div>
+
+            ${tab === 'lessons' ? `
+              <form id="adminAddLessonForm" class="aura-card rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-bold text-red-400">إضافة درس جديد مع فيديو وملحقات</div>
+                <select id="admTrack" class="w-full px-3 py-2.5 rounded-xl bg-black border border-white/10 text-xs text-white">
+                  ${state.tracks.map(t => `<option value="${t.id}">${t.titleAr} (${t.titleEn})</option>`).join('')}
+                </select>
+                <input id="admTitle" type="text" required placeholder="عنوان الدرس" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                <input id="admBunny" type="text" placeholder="رابط الفيديو (Bunny Embed أو YouTube)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white font-en" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="admAtt" type="text" placeholder="اسم الملحق (اختياري)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                  <input id="admAttUrl" type="url" placeholder="رابط تحميل الملحق (Drive...)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white font-en" />
+                </div>
+                <textarea id="admPrompt" rows="2" placeholder="برومت جاهز للنسخ (اختياري)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white"></textarea>
+                <button type="submit" class="pill-cta w-full py-3 rounded-full font-bold text-xs">نشر الدرس وإرسال إشعار للطلاب</button>
+              </form>
+            ` : ''}
+
+            ${tab === 'students' ? `
+              <div class="space-y-3">
+                <form id="adminAddCodeForm" class="aura-card rounded-2xl p-3.5 flex gap-2">
+                  <input id="newStudentName" type="text" required placeholder="اسم الطالب الجديد..." class="flex-1 px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                  <button type="submit" class="tactile px-4 py-2.5 rounded-xl bg-red-500 text-white font-bold text-xs shrink-0">إنشاء رمز</button>
+                </form>
+
+                <div class="text-[11px] text-neutral-400 px-1">إجمالي الطلاب المسجلين: <strong class="text-white">${students.length}</strong></div>
+
+                ${students.length ? students.map(c => `
+                  <div class="aura-card rounded-2xl p-3.5 space-y-2.5 ${c.kicked ? 'opacity-60 border-red-500/40' : ''}">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-bold text-white flex items-center gap-2">
+                          <span>${escapeHtml(c.studentName)}</span>
+                          ${c.kicked ? '<span class="px-2 py-0.5 rounded-full bg-red-950 text-red-300 text-[10px]">مطرود</span>' : ''}
+                        </div>
+                        <div class="text-[11px] font-en text-red-300 mt-0.5">الرمز: ${escapeHtml(c.code)} · ${getStudentPoints(c.code)} نقطة</div>
+                        <div class="text-[10px] text-neutral-400 mt-0.5">${c.deviceId ? 'مربوط بجهاز: ' + escapeHtml(c.deviceId) : 'لم يسجّل دخول بعد'}</div>
+                      </div>
+                      <button type="button" data-copy-code="${c.code}" class="tactile px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-semibold text-neutral-200">نسخ الرمز</button>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1 border-t border-white/5">
+                      ${c.deviceId ? `<button type="button" data-unlock-code="${c.code}" class="tactile flex-1 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] font-semibold">فك قفل الجهاز</button>` : ''}
+                      <button type="button" data-kick-code="${c.code}" class="tactile flex-1 py-1.5 rounded-lg ${c.kicked ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-200' : 'bg-red-950/80 border-red-500/35 text-red-200'} border text-[11px] font-bold">
+                        ${c.kicked ? 'إعادة تفعيل الطالب' : 'طرد الطالب'}
+                      </button>
+                    </div>
+                  </div>
+                `).join('') : `<div class="aura-card rounded-2xl p-5 text-center text-xs text-neutral-400">لا يوجد طلاب بعد—أضف اسم أول طالب بالأعلى لتوليد رمزه الخاص.</div>`}
+              </div>
+            ` : ''}
+
+            ${tab === 'submissions' ? `
+              <div class="space-y-3">
+                ${state.submissions.length ? state.submissions.map(s => {
+                  const ls = state.lessons.find(l => l.id === s.lessonId);
+                  return `
+                    <div class="aura-card rounded-2xl p-4 space-y-2.5">
+                      <div class="flex items-center justify-between">
+                        <div class="text-xs font-bold text-white">${escapeHtml(s.studentName)} <span class="font-en text-red-400">#${escapeHtml(s.studentCode)}</span></div>
+                        <span class="text-[10px] text-neutral-400">${ls ? escapeHtml(ls.title) : ''}</span>
+                      </div>
+                      ${s.mediaPreview && s.mediaKind === 'image' ? `<img src="${s.mediaPreview}" alt="مشاركة" class="w-full max-h-44 object-cover rounded-xl border border-white/10" />` : ''}
+                      ${s.mediaPreview && s.mediaKind === 'video' ? `<video src="${s.mediaPreview}" controls playsinline class="w-full max-h-48 rounded-xl border border-white/10 bg-black"></video>` : ''}
+                      ${s.fileName ? `<a href="${s.mediaPreview || '#'}" download="${escapeHtml(s.fileName)}" class="tactile flex items-center justify-between p-2 rounded-xl bg-white/5 border border-white/10 text-[11px] text-neutral-200"><span class="flex items-center gap-1.5 truncate"><i data-lucide="paperclip" class="w-3.5 h-3.5 text-red-400"></i>${escapeHtml(s.fileName)}</span><span class="text-red-400 font-bold shrink-0">تنزيل</span></a>` : ''}
+                      <p class="text-xs text-neutral-200 bg-black/60 p-2.5 rounded-xl">${escapeHtml(s.content)}</p>
+                      <div class="space-y-2.5 pt-2 border-t border-white/10">
+                        <div class="flex items-center justify-between gap-2">
+                          <label class="text-[11px] font-semibold text-neutral-300">الدرجة (من 10) *</label>
+                          <div class="flex items-center gap-1.5">
+                            ${[10, 9, 8, 7, 5].map(v => `
+                              <button type="button" data-quick-score="${s.id}" data-quick-val="${v}" class="tactile font-en w-7 h-7 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-neutral-200 hover:border-red-500/50">${v}</button>
+                            `).join('')}
+                            <input type="number" min="0" max="10" step="0.5" value="${typeof s.score === 'number' ? s.score : ''}" placeholder="0-10" data-grade-score="${s.id}" class="w-16 px-2 py-1.5 rounded-lg bg-black border border-red-500/45 text-xs font-en font-bold text-white text-center focus:outline-none focus:border-red-400" />
+                          </div>
+                        </div>
+                        <input type="text" value="${escapeHtml(s.feedback || '')}" placeholder="أضف ملاحظة للطالب (اختياري)..." data-grade-note="${s.id}" class="w-full px-3 py-2.5 rounded-xl bg-black/80 border border-white/10 text-xs text-white placeholder:text-neutral-500 focus:outline-none focus:border-red-500" />
+                        <button type="button" data-save-grade="${s.id}" class="tactile w-full py-2.5 rounded-xl bg-red-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-[0_6px_18px_rgba(239,68,68,0.35)]">
+                          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                          <span>إرسال التقييم للطالب</span>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('') : `<div class="aura-card rounded-2xl p-5 text-center text-xs text-neutral-400">لا توجد مشاركات طلاب بانتظار التقييم حالياً.</div>`}
+              </div>
+            ` : ''}
+
+            ${tab === 'reactions' ? `
+              <div class="space-y-3">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="aura-card rounded-xl p-3">
+                    <div class="text-lg font-bold font-en text-red-400">${state.reactions.filter(r => r.value === 'like').length}</div>
+                    <div class="text-[10px] text-neutral-400">إعجاب 👍</div>
+                  </div>
+                  <div class="aura-card rounded-xl p-3">
+                    <div class="text-lg font-bold font-en text-neutral-300">${state.reactions.filter(r => r.value === 'dislike').length}</div>
+                    <div class="text-[10px] text-neutral-400">لم يعجبني 👎</div>
+                  </div>
+                  <div class="aura-card rounded-xl p-3">
+                    <div class="text-lg font-bold font-en text-white">${state.comments.length}</div>
+                    <div class="text-[10px] text-neutral-400">تعليقات 💬</div>
+                  </div>
+                </div>
+
+                <div class="text-xs font-bold text-neutral-200 px-1">تعليقات الطلاب على الدروس</div>
+                ${state.comments.length ? state.comments.map(cm => {
+                  const ls = state.lessons.find(l => l.id === cm.lessonId);
+                  return `
+                    <div class="aura-card rounded-2xl p-3.5 space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-white">${escapeHtml(cm.studentName)} <span class="font-en text-red-400">#${escapeHtml(cm.studentCode)}</span></span>
+                        <span class="text-[10px] text-neutral-500">${escapeHtml(cm.time)}</span>
+                      </div>
+                      <div class="text-[10px] text-red-300/80">${ls ? escapeHtml(ls.title) : ''}</div>
+                      <p class="text-xs text-neutral-200 bg-black/55 p-2.5 rounded-xl break-words">${escapeHtml(cm.text)}</p>
+                    </div>
+                  `;
+                }).join('') : `<div class="aura-card rounded-2xl p-4 text-center text-xs text-neutral-400">لا توجد تعليقات من الطلاب بعد.</div>`}
+
+                <div class="text-xs font-bold text-neutral-200 px-1 pt-1">سجل الإعجابات</div>
+                ${state.reactions.length ? state.reactions.map(rc => {
+                  const ls = state.lessons.find(l => l.id === rc.lessonId);
+                  return `
+                    <div class="aura-card rounded-xl p-3 flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${escapeHtml(rc.studentName)}</div>
+                        <div class="text-[10px] text-neutral-400 truncate">${ls ? escapeHtml(ls.title) : ''}</div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${rc.value === 'like' ? 'bg-red-500/20 text-red-300' : 'bg-white/10 text-neutral-300'}">${rc.value === 'like' ? 'إعجاب 👍' : 'لم يعجبني 👎'}</span>
+                    </div>
+                  `;
+                }).join('') : `<div class="aura-card rounded-2xl p-4 text-center text-xs text-neutral-400">لا توجد تفاعلات بعد.</div>`}
+              </div>
+            ` : ''}
+
+            ${tab === 'samples' ? `
+              <div class="space-y-3">
+                <form id="adminAddSampleForm" class="aura-card rounded-2xl p-4 space-y-2.5">
+                  <div class="text-xs font-bold text-red-400">رفع نموذج شرح للواجهة الأولى</div>
+                  <input id="admSampleTitle" type="text" required placeholder="عنوان النموذج" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="admSampleDur" type="text" placeholder="المدة (01:30)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white font-en" />
+                    <input id="admSampleUrl" type="text" placeholder="رابط الفيديو (Bunny/YouTube)" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white font-en" />
+                  </div>
+                  <button type="submit" class="pill-cta w-full py-2.5 rounded-full font-bold text-xs">إضافة للواجهة الأولى</button>
+                </form>
+                ${state.samplePreviews.map(sp => `
+                  <div class="aura-card rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-white truncate">${escapeHtml(sp.title)}</div>
+                      <div class="text-[10px] font-en text-neutral-400">${escapeHtml(sp.duration)}</div>
+                    </div>
+                    <button type="button" data-del-sample="${sp.id}" class="tactile px-2.5 py-1 rounded-lg bg-red-950 border border-red-500/30 text-[10px] font-bold text-red-200">حذف</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${tab === 'competition' ? `
+              <form id="adminCompForm" class="aura-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white">حالة قائمة المسابقة</span>
+                  <button id="toggleCompActiveBtn" type="button" class="tactile px-3 py-1.5 rounded-full text-xs font-bold ${state.competition.active ? 'bg-red-500 text-white' : 'bg-white/10 text-neutral-300'}">
+                    ${state.competition.active ? 'مفعّلة الآن ✓' : 'قريباً (مقفولة)'}
+                  </button>
+                </div>
+                <input id="compTitle" type="text" value="${escapeHtml(state.competition.title)}" placeholder="عنوان المسابقة" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                <input id="compPrize" type="text" value="${escapeHtml(state.competition.prize)}" placeholder="الجائزة" class="w-full px-3 py-2.5 rounded-xl bg-black/70 border border-white/10 text-xs text-white" />
+                <button type="submit" class="pill-cta w-full py-3 rounded-full font-bold text-xs">حفظ وتحديث المسابقة</button>
+              </form>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function lockLandscape() {
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
+        } catch (e) {}
+      }
+      function unlockOrientation() {
+        try {
+          if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+          }
+        } catch (e) {}
+      }
+
+      function toggleVideoFullscreen() {
+        const frame = document.getElementById('videoFrame');
+        if (!frame) return;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+        if (fsEl || state.videoTheaterFs) {
+          if (fsEl) (document.exitFullscreen || document.webkitExitFullscreen || function(){}).call(document);
+          unlockOrientation();
+          state.videoTheaterFs = false;
+          renderLiveScreen();
+          return;
+        }
+        state.videoTheaterFs = true;
+        renderLiveScreen();
+        const updatedFrame = document.getElementById('fullscreenOverlay');
+        const req = updatedFrame && (updatedFrame.requestFullscreen || updatedFrame.webkitRequestFullscreen);
+        if (req) {
+          Promise.resolve(req.call(updatedFrame)).then(() => lockLandscape()).catch(() => {});
+        } else {
+          lockLandscape();
+        }
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && state.videoTheaterFs) {
+          unlockOrientation();
+          state.videoTheaterFs = false;
+          renderLiveScreen();
+        }
+      });
+
+      function bindScreenEvents() {
+        document.querySelectorAll('[data-play-sample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-play-sample');
+            state.activeSampleModal = state.samplePreviews.find(s => s.id === id) || null;
+            renderLiveScreen();
+          });
+        });
+        const closeSampleBtn = document.getElementById('closeSampleBtn');
+        if (closeSampleBtn) closeSampleBtn.addEventListener('click', () => { state.activeSampleModal = null; renderLiveScreen(); });
+
+        const goLogin = document.getElementById('goLoginBtn');
+        if (goLogin) goLogin.addEventListener('click', () => navigate('login'));
+
+        const backLanding = document.getElementById('backLandingBtn');
+        if (backLanding) backLanding.addEventListener('click', () => navigate('landing'));
+
+        const otpInputs = Array.from(document.querySelectorAll('[data-otp]'));
+        otpInputs.forEach((inp, idx) => {
+          inp.classList.toggle('filled', !!inp.value);
+          inp.addEventListener('input', () => {
+            inp.value = inp.value.replace(/[^0-9]/g, '').slice(0, 1);
+            inp.classList.toggle('filled', !!inp.value);
+            if (inp.value && idx < otpInputs.length - 1) otpInputs[idx + 1].focus();
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Backspace' && !inp.value && idx > 0) otpInputs[idx - 1].focus();
+          });
+          inp.addEventListener('paste', (e) => {
+            const txt = (e.clipboardData || window.clipboardData).getData('text').replace(/[^0-9]/g, '').slice(0, 6);
+            if (txt.length > 1) {
+              e.preventDefault();
+              otpInputs.forEach((b, i) => { b.value = txt[i] || ''; b.classList.toggle('filled', !!b.value); });
+            }
+          });
+        });
+
+        const submitLogin = document.getElementById('submitLoginBtn');
+        if (submitLogin) {
+          submitLogin.addEventListener('click', () => {
+            const name = (document.getElementById('loginName')?.value || '').trim();
+            const code = otpInputs.map(i => i.value).join('');
+            const errEl = document.getElementById('loginError');
+
+            if (!name || code.length < 6) {
+              if (errEl) { errEl.textContent = 'يرجى كتابة الاسم وإدخال الرمز المكون من 6 أرقام.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+            const record = state.codes.find(c => c.code === code);
+            if (!record || normalizeArabicName(name) !== normalizeArabicName(record.studentName)) {
+              if (errEl) { errEl.textContent = 'الاسم أو الرمز غير صحيح — يجب مطابقة الاسم والرمز المسجّلين لدى الإدارة.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+            if (record.kicked || !record.active) {
+              if (errEl) { errEl.textContent = 'تم إيقاف هذا الحساب من قبل الإدارة.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+            if (record.role === 'student' && record.deviceId && record.deviceId !== CURRENT_DEVICE_ID) {
+              if (errEl) { errEl.textContent = 'هذا الرمز مربوط بجهاز آخر. تواصل مع الإدارة لفك القفل.'; errEl.classList.remove('hidden'); }
+              return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+            if (record.role === 'student' && !record.deviceId) record.deviceId = CURRENT_DEVICE_ID;
+
+            state.currentUser = {
+              name: record.role === 'admin' ? ADMIN_NAME : name,
+              code: record.code,
+              role: record.role,
+              avatar: record.role === 'admin' ? PORTRAIT_SRC : null,
+              bio: record.role === 'admin' ? 'مدرب التصوير والمونتاج والتصميم' : 'طالب في كورس AH',
+              notificationsEnabled: true
+            };
+            saveState();
+
+            submitLogin.classList.add('confirmed');
+            submitLogin.innerHTML = '<i data-lucide="check" class="w-5 h-5"></i><span>سجلت</span>';
+            if (window.lucide) window.lucide.createIcons();
+
+            setTimeout(() => navigate(record.role === 'admin' ? 'admin' : 'home'), 850);
+          });
+        }
+
+        const openProfileQuick = document.getElementById('openProfileQuick');
+        if (openProfileQuick) openProfileQuick.addEventListener('click', () => navigate('profile'));
+
+        document.querySelectorAll('[data-bar-idx]').forEach(bar => {
+          bar.addEventListener('click', () => {
+            const days = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'اليوم'];
+            const idx = Number(bar.getAttribute('data-bar-idx'));
+            const r = document.getElementById('barReadout');
+            if (r) r.textContent = `نشاط يوم ${days[idx]}: تقدّم ممتاز ✓`;
+          });
+        });
+
+        document.querySelectorAll('[data-open-track]').forEach(btn => {
+          btn.addEventListener('click', () => { state.selectedTrackId = btn.getAttribute('data-open-track'); navigate('track'); });
+        });
+
+        const compCard = document.getElementById('competitionCard');
+        if (compCard) {
+          compCard.addEventListener('click', () => {
+            showToast(state.competition.active ? (state.competition.title + ' — ' + state.competition.prize) : 'المسابقة قريباً');
+          });
+        }
+
+        const backHome = document.getElementById('backHomeBtn');
+        if (backHome) backHome.addEventListener('click', () => navigate('home'));
+
+        document.querySelectorAll('[data-open-lesson]').forEach(btn => {
+          btn.addEventListener('click', () => { state.selectedLessonId = btn.getAttribute('data-open-lesson'); navigate('lesson'); });
+        });
+
+        const backTrack = document.getElementById('backTrackBtn');
+        if (backTrack) backTrack.addEventListener('click', () => navigate('track'));
+
+        const topFs = document.getElementById('topFullscreenBtn');
+        if (topFs) topFs.addEventListener('click', toggleVideoFullscreen);
+        const fsBtn = document.getElementById('fullscreenBtn');
+        if (fsBtn) fsBtn.addEventListener('click', toggleVideoFullscreen);
+        const exitFs = document.getElementById('exitTheaterBtn');
+        if (exitFs) exitFs.addEventListener('click', () => { toggleVideoFullscreen(); });
+
+        const togglePlay = document.getElementById('togglePlayBtn');
+        if (togglePlay) {
+          togglePlay.addEventListener('click', () => {
+            state.videoPlaying = !state.videoPlaying;
+            if (videoTimer) { clearInterval(videoTimer); videoTimer = null; }
+            if (state.videoPlaying) {
+              videoTimer = setInterval(() => {
+                state.videoProgress = (state.videoProgress + 1) % 101;
+                const scrub = document.getElementById('videoScrub');
+                if (scrub) scrub.value = state.videoProgress;
+              }, Math.round(600 / state.videoSpeed));
+            }
+            renderLiveScreen();
+          });
+        }
+        const seekBack = document.getElementById('seekBackBtn');
+        if (seekBack) seekBack.addEventListener('click', () => { state.videoProgress = Math.max(0, state.videoProgress - 10); renderLiveScreen(); });
+        const seekFwd = document.getElementById('seekFwdBtn');
+        if (seekFwd) seekFwd.addEventListener('click', () => { state.videoProgress = Math.min(100, state.videoProgress + 10); renderLiveScreen(); });
+
+        const scrubEl = document.getElementById('videoScrub');
+        if (scrubEl) scrubEl.addEventListener('input', () => { state.videoProgress = Number(scrubEl.value); });
+
+        const speedBtn = document.getElementById('speedBtn');
+        if (speedBtn) speedBtn.addEventListener('click', () => { state.speedMenuOpen = !state.speedMenuOpen; renderLiveScreen(); });
+
+        document.querySelectorAll('[data-set-speed]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.videoSpeed = Number(btn.getAttribute('data-set-speed')) || 1;
+            state.speedMenuOpen = false;
+            showToast(`سرعة التشغيل: ${state.videoSpeed}x`);
+            renderLiveScreen();
+          });
+        });
+
+        const activeLesson = state.lessons.find(l => l.id === state.selectedLessonId);
+        function setLessonReaction(val) {
+          if (!activeLesson || !state.currentUser) return;
+          const idx = state.reactions.findIndex(r => r.lessonId === activeLesson.id && r.studentCode === state.currentUser.code);
+          const item = { lessonId: activeLesson.id, studentCode: state.currentUser.code, studentName: state.currentUser.name, value: val, time: 'الآن' };
+          if (idx >= 0) state.reactions[idx] = item;
+          else state.reactions.unshift(item);
+          saveState();
+          showToast(val === 'like' ? 'شكراً لتفاعلك 👍' : 'تم تسجيل ملاحظتك للإدارة');
+          renderLiveScreen();
+        }
+        const likeBtn = document.getElementById('reactLikeBtn');
+        if (likeBtn) likeBtn.addEventListener('click', () => setLessonReaction('like'));
+        const dislikeBtn = document.getElementById('reactDislikeBtn');
+        if (dislikeBtn) dislikeBtn.addEventListener('click', () => setLessonReaction('dislike'));
+
+        const commentForm = document.getElementById('lessonCommentForm');
+        if (commentForm && activeLesson) {
+          commentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const txt = (document.getElementById('lessonCommentInput')?.value || '').trim();
+            if (!txt) return;
+            state.comments.unshift({
+              id: 'cm-' + Date.now(), lessonId: activeLesson.id,
+              studentCode: state.currentUser.code, studentName: state.currentUser.name,
+              text: txt, time: 'الآن'
+            });
+            saveState();
+            showToast('وصل تعليقك للإدارة ✓');
+            renderLiveScreen();
+          });
+        }
+        document.querySelectorAll('[data-copy-prompt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-copy-prompt'));
+            if (activeLesson && activeLesson.prompts[idx]) copyText(activeLesson.prompts[idx].text, 'تم نسخ البرومت ✓');
+          });
+        });
+        document.querySelectorAll('[data-download-att]').forEach(btn => {
+          btn.addEventListener('click', () => showToast('أضف رابط تحميل هذا الملحق من لوحة الإدارة'));
+        });
+
+        let pendingMediaData = null;
+        let pendingMediaKind = null;
+        let pendingFileName = null;
+        const subFileInput = document.getElementById('subFileInput');
+        if (subFileInput) {
+          subFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            pendingFileName = file.name;
+            if (file.type.startsWith('image/')) pendingMediaKind = 'image';
+            else if (file.type.startsWith('video/')) pendingMediaKind = 'video';
+            else pendingMediaKind = 'file';
+            const lbl = document.getElementById('subFileLabel');
+            if (lbl) lbl.textContent = 'تم إرفاق: ' + file.name + ' ✓';
+            if (file.type.startsWith('video/')) {
+              pendingMediaData = URL.createObjectURL(file);
+            } else {
+              const reader = new FileReader();
+              reader.onload = () => { pendingMediaData = reader.result; };
+              reader.readAsDataURL(file);
+            }
+          });
+        }
+
+        const subForm = document.getElementById('submissionForm');
+        if (subForm && activeLesson) {
+          subForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const txt = (document.getElementById('subTextInput')?.value || '').trim();
+            const vid = (document.getElementById('subVideoUrl')?.value || '').trim();
+            if (!txt && !vid && !pendingFileName) { showToast('أضف نص المشاركة أو ارفع ملف/فيديو أولاً', 'error'); return; }
+            const combined = vid ? (vid + (txt ? ' — ' + txt : '')) : (txt || ('مرفق: ' + pendingFileName));
+            const existingIdx = state.submissions.findIndex(s => s.lessonId === activeLesson.id && s.studentCode === state.currentUser.code);
+            const newSub = {
+              id: 'sub-' + Date.now(), lessonId: activeLesson.id, trackId: activeLesson.trackId,
+              studentCode: state.currentUser.code, studentName: state.currentUser.name, type: activeLesson.trackId,
+              content: combined, mediaPreview: pendingMediaData, mediaKind: pendingMediaKind, fileName: pendingFileName,
+              score: null, feedback: '', createdAt: 'الآن'
+            };
+            if (existingIdx >= 0) state.submissions[existingIdx] = newSub;
+            else state.submissions.unshift(newSub);
+            saveState();
+            const modal = document.getElementById('celebrationModal');
+            if (modal) modal.classList.remove('hidden');
+            renderLiveScreen();
+          });
+        }
+
+        const avatarInput = document.getElementById('avatarUploadInput');
+        if (avatarInput) {
+          avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => { state.currentUser.avatar = reader.result; saveState(); showToast('تم تحديث صورتك الشخصية ✓'); renderLiveScreen(); };
+            reader.readAsDataURL(file);
+          });
+        }
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        if (saveProfileBtn) {
+          saveProfileBtn.addEventListener('click', () => {
+            const n = (document.getElementById('profileNameInput')?.value || '').trim();
+            const b = (document.getElementById('profileBioInput')?.value || '').trim();
+            if (n) state.currentUser.name = n;
+            state.currentUser.bio = b;
+            saveState();
+            showToast('تم حفظ بيانات حسابك ✓');
+            renderLiveScreen();
+          });
+        }
+        const toggleNotif = document.getElementById('toggleNotifBtn');
+        if (toggleNotif) {
+          toggleNotif.addEventListener('click', () => {
+            state.currentUser.notificationsEnabled = !state.currentUser.notificationsEnabled;
+            saveState();
+            renderLiveScreen();
+          });
+        }
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) logoutBtn.addEventListener('click', () => { state.currentUser = null; navigate('landing'); showToast('تم تسجيل الخروج'); });
+
+        const markRead = document.getElementById('markAllReadBtn');
+        if (markRead) markRead.addEventListener('click', () => { state.notifications.forEach(n => { n.read = true; }); saveState(); renderLiveScreen(); });
+
+        document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+          btn.addEventListener('click', () => { state.adminTab = btn.getAttribute('data-admin-tab'); renderLiveScreen(); });
+        });
+
+        const addLessonForm = document.getElementById('adminAddLessonForm');
+        if (addLessonForm) {
+          addLessonForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const trackId = document.getElementById('admTrack').value;
+            const title = document.getElementById('admTitle').value.trim();
+            const bunny = (document.getElementById('admBunny').value || '').trim();
+            const att = document.getElementById('admAtt').value.trim();
+            const attUrl = (document.getElementById('admAttUrl')?.value || '').trim();
+            const pr = document.getElementById('admPrompt').value.trim();
+            if (!title) return;
+            const order = state.lessons.filter(l => l.trackId === trackId).length + 1;
+            state.lessons.push({
+              id: 'ls-' + Date.now(), trackId, order, title, duration: '12:00', bunnyId: bunny,
+              summary: 'درس مضاف من لوحة الإدارة بجودة 720p.',
+              prompts: pr ? [{ title: 'برومت الدرس', text: pr }] : [],
+              attachments: att ? [{ name: att, url: attUrl, size: 'ملف' }] : []
+            });
+            state.notifications.unshift({ id: 'n-' + Date.now(), title: 'نزل درس جديد!', body: title, time: 'الآن', read: false });
+            saveState();
+            showToast('تم نشر الدرس وإرسال إشعار للطلاب ✓');
+            renderLiveScreen();
+          });
+        }
+
+        const addCodeForm = document.getElementById('adminAddCodeForm');
+        if (addCodeForm) {
+          addCodeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newStudentName').value.trim();
+            if (!name) return;
+            const newCode = generateEasyUniqueCode();
+            state.codes.unshift({ code: newCode, studentName: name, role: 'student', deviceId: null, active: true, kicked: false });
+            saveState();
+            copyText(newCode, `تم إنشاء ونسخ الرمز ${newCode} للطالب ${name} ✓`);
+            renderLiveScreen();
+          });
+        }
+
+        document.querySelectorAll('[data-copy-code]').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy-code'), 'تم نسخ رمز الطالب ✓'));
+        });
+
+        document.querySelectorAll('[data-unlock-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rec = state.codes.find(c => c.code === btn.getAttribute('data-unlock-code'));
+            if (rec) { rec.deviceId = null; saveState(); showToast('تم فك قفل الجهاز ✓'); renderLiveScreen(); }
+          });
+        });
+
+        document.querySelectorAll('[data-kick-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rec = state.codes.find(c => c.code === btn.getAttribute('data-kick-code'));
+            if (rec) {
+              rec.kicked = !rec.kicked;
+              rec.active = !rec.kicked;
+              if (rec.kicked) rec.deviceId = null;
+              saveState();
+              showToast(rec.kicked ? `تم طرد الطالب ${rec.studentName}` : `تمت إعادة تفعيل ${rec.studentName} ✓`);
+              renderLiveScreen();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-del-mysub]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sid = btn.getAttribute('data-del-mysub');
+            state.submissions = state.submissions.filter(s => s.id !== sid);
+            saveState();
+            showToast('تم حذف مشاركتك بالكامل — يمكنك رفع مشاركة جديدة');
+            renderLiveScreen();
+          });
+        });
+
+        document.querySelectorAll('[data-quick-score]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sid = btn.getAttribute('data-quick-score');
+            const v = btn.getAttribute('data-quick-val');
+            const inp = document.querySelector(`[data-grade-score="${sid}"]`);
+            if (inp) inp.value = v;
+          });
+        });
+
+        document.querySelectorAll('[data-save-grade]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const subId = btn.getAttribute('data-save-grade');
+            const scoreInp = document.querySelector(`[data-grade-score="${subId}"]`);
+            const noteInp = document.querySelector(`[data-grade-note="${subId}"]`);
+            const sub = state.submissions.find(s => s.id === subId);
+            if (!sub || !scoreInp) return;
+            const rawVal = scoreInp.value.trim();
+            if (rawVal === '' || isNaN(Number(rawVal)) || Number(rawVal) < 0 || Number(rawVal) > 10) {
+              showToast('يرجى تحديد درجة صحيحة من 0 إلى 10 أولاً', 'error');
+              scoreInp.focus();
+              return;
+            }
+            const val = Number(rawVal);
+            sub.score = val;
+            sub.feedback = (noteInp?.value || '').trim();
+            state.notifications.unshift({ id: 'n-' + Date.now(), title: 'تم تقييم مشاركتك!', body: `حصلت على ${val} / 10 درجات.` + (sub.feedback ? ` (${sub.feedback})` : ''), time: 'الآن', read: false });
+            saveState();
+            showToast(`تم إرسال التقييم (${val}/10) للطالب ✓`);
+            renderLiveScreen();
+          });
+        });
+
+        const addSampleForm = document.getElementById('adminAddSampleForm');
+        if (addSampleForm) {
+          addSampleForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('admSampleTitle').value.trim();
+            const dur = (document.getElementById('admSampleDur').value || '01:30').trim();
+            const url = (document.getElementById('admSampleUrl').value || '').trim();
+            if (!title) return;
+            state.samplePreviews.unshift({ id: 'sp-' + Date.now(), title, duration: dur, tag: 'Preview', videoUrl: url });
+            saveState();
+            showToast('تمت إضافة النموذج للواجهة الأولى ✓');
+            renderLiveScreen();
+          });
+        }
+        document.querySelectorAll('[data-del-sample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.samplePreviews = state.samplePreviews.filter(s => s.id !== btn.getAttribute('data-del-sample'));
+            saveState();
+            showToast('تم حذف النموذج');
+            renderLiveScreen();
+          });
+        });
+
+        const toggleCompBtn = document.getElementById('toggleCompActiveBtn');
+        if (toggleCompBtn) toggleCompBtn.addEventListener('click', () => { state.competition.active = !state.competition.active; saveState(); renderLiveScreen(); });
+        const compForm = document.getElementById('adminCompForm');
+        if (compForm) {
+          compForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.competition.title = document.getElementById('compTitle').value.trim() || state.competition.title;
+            state.competition.prize = document.getElementById('compPrize').value.trim() || state.competition.prize;
+            saveState();
+            showToast('تم تحديث المسابقة ✓');
+          });
+        }
+      }
+
+      // PWA Install Prompt Handling (Android Chrome + iOS Safari)
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const installBar = document.getElementById('installBar');
+      const installNowBtn = document.getElementById('installNowBtn');
+      const dismissInstallBtn = document.getElementById('dismissInstallBtn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!isStandalone && installBar) installBar.classList.remove('hidden');
+      });
+
+      if (!isStandalone && isIos && installBar) {
+        installBar.classList.remove('hidden');
+      }
+
+      if (installNowBtn) {
+        installNowBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice;
+            deferredInstallPrompt = null;
+            if (installBar) installBar.classList.add('hidden');
+          } else {
+            const iosM = document.getElementById('iosInstallModal');
+            if (iosM) iosM.classList.remove('hidden');
+          }
+        });
+      }
+      if (dismissInstallBtn) dismissInstallBtn.addEventListener('click', () => installBar && installBar.classList.add('hidden'));
+      document.getElementById('closeIosModalBtn').addEventListener('click', () => document.getElementById('iosInstallModal').classList.add('hidden'));
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.getAttribute('data-nav')));
+      });
+      document.getElementById('closeCelebrationBtn').addEventListener('click', () => {
+        document.getElementById('celebrationModal').classList.add('hidden');
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+        });
+      }
+
+      renderLiveScreen();
+      syncPullCloud();
+    })();
+  </script>
+</body>
+</html>
